@@ -1,0 +1,25 @@
+services:
+  openclaw:
+    build: .
+    container_name: openclaw
+    hostname: openclaw
+    tty: true
+    ports:
+      - 18789:18789 # Gateway
+      - 18791:18791 # 
+      - 5900:5900 # VNC
+      - 8081:8081 # noVNC
+    environment:
+      - DISPLAY=:0
+    shm_size: 2gb
+    security_opt:
+      - seccomp:unconfined
+    tmpfs:
+      - /tmp
+    restart: unless-stopped
+    volumes:
+      - ./data/openclaw:/home/openclaw/.openclaw
+      - /var/run/docker:/var/run/docker
+      - /var/run/docker.sock:/var/run/docker.sock
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
